@@ -29,7 +29,7 @@ SELECT public.update_project(id, version, '{"description":"dato sintético DR"}'
 COMMIT;
 SQL
 
-TABLES="auth.users public.organizations public.organization_settings public.profiles public.organization_memberships public.membership_roles public.projects public.project_phases public.project_members public.invitations public.audit_events public.security_events public.jobs public.job_attempts"
+TABLES="auth.users public.organizations public.organization_settings public.profiles public.organization_memberships public.membership_roles public.projects public.project_phases public.project_members public.invitations public.audit_events public.security_events public.jobs public.job_attempts public.feature_flags"
 counts() { for t in $TABLES; do echo "$t $(q "SELECT count(*) FROM $t")"; done; }
 counts > "$WORK/before.txt"
 q "SELECT md5(string_agg(id::text || action || created_at::text, ',' ORDER BY id)) FROM public.audit_events" > "$WORK/audit_before.txt"
@@ -49,7 +49,8 @@ psql "$DB" -v ON_ERROR_STOP=1 -q -c "DELETE FROM public.role_permissions; DELETE
 t2=$(date +%s.%N)
 
 echo "== 4. restore data"
-psql "$DB" -v ON_ERROR_STOP=1 -q -f "$WORK/backup.sql" >/dev/null 2>"$WORK/restore.err" || { cat "$WORK/restore.err"; exit 1; }
+# Seed triggers (feature flags per organization) must not re-create rows the dump already holds.
+PGOPTIONS='-c sereco.restoring=on' psql "$DB" -v ON_ERROR_STOP=1 -q -f "$WORK/backup.sql" >/dev/null 2>"$WORK/restore.err" || { cat "$WORK/restore.err"; exit 1; }
 t3=$(date +%s.%N)
 
 echo "== 5. verify"

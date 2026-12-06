@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/server/actions/form";
 import { formatDateTime, one } from "@/server/format";
+import { requireFeature } from "@/server/features";
 import { requireSession } from "@/server/session";
 import { inviteAction, membershipStatusAction, roleAction } from "./actions";
 
@@ -14,6 +15,7 @@ export default async function UsersPage() {
   const { data: own } = await client.from("organization_memberships").select("organization_id").eq("user_id", user.id).eq("status", "active").limit(1);
   const org = own?.[0]?.organization_id;
   if (!org) notFound();
+  await requireFeature(client, org, "user_management");
   const perm = (p: string) => client.rpc("check_permission", { p_organization_id: org, p_permission: p });
   const [{ data: canRead }, { data: canInvite }, { data: canSuspend }, { data: canAssign }] = await Promise.all([perm("user.read"), perm("user.invite"), perm("user.suspend"), perm("role.assign")]);
   if (canRead !== true) notFound();

@@ -81,6 +81,10 @@ jobs:
             echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=$PUBLISHABLE_KEY"
           } > apps/web/.env.local
       - run: pnpm build
+      - name: T29 no secrets in client bundle
+        run: |
+          eval "$(pnpm exec supabase status -o env | grep -E '^(SECRET_KEY|SERVICE_ROLE_KEY|JWT_SECRET)=')"
+          FORBIDDEN_VALUES="${SECRET_KEY:-} ${SERVICE_ROLE_KEY:-} ${JWT_SECRET:-}" pnpm check:bundle
       - name: E2E (desktop + mobile)
         run: pnpm test:e2e
         env:

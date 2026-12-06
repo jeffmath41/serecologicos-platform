@@ -8,7 +8,10 @@ const NAV = [
   { href: "/projects", label: "Proyectos" },
   { href: "/audit", label: "Auditoría" },
   { href: "/settings/users", label: "Usuarios" },
+  { href: "/settings/roles", label: "Roles" },
+  { href: "/settings/organization", label: "Organización" },
   { href: "/system", label: "Sistema" },
+  { href: "/profile", label: "Mi perfil" },
 ];
 
 export default async function AppLayout({ children }: { children: ReactNode }) {

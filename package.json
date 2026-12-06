@@ -14,6 +14,7 @@
     "test:security": "bash scripts/db-test.sh security",
     "test:e2e": "playwright test",
     "build": "pnpm --filter @sereco/web build",
+    "check:bundle": "bash scripts/check-bundle-secrets.sh",
     "db:reset": "bash scripts/db-reset.sh"
   },
   "devDependencies": {

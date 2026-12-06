@@ -28,3 +28,13 @@ input, textarea { font:inherit; padding:8px; border:1px solid var(--line); borde
 .secret { border-color:#8a5a00; background:#fffaf0; } .token { display:block; word-break:break-all; padding:8px; background:#fff; border:1px solid var(--line); }
 .inline-form .form { max-width:none; } select { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; }
 .grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+
+/* Audit filters, diff detail, roles matrix */
+.filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; }
+.filters label { min-width: 10rem; }
+.diff { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin: .5rem 0 0; }
+.diff pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: .8rem; max-width: 40ch; }
+.table-scroll { overflow-x: auto; }
+.matrix th, .matrix td { text-align: center; white-space: nowrap; }
+.matrix th[scope="row"] { text-align: left; white-space: normal; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }

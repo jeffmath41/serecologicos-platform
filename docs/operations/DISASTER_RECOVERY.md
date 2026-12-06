@@ -20,7 +20,7 @@ Restricción del titular (2026-12-06): **solo planes gratuitos** (Supabase Free,
 ## Procedimiento de restauración
 1. Descargar el artefacto `staging-backup` y verificar `sha256sum -c`.
 2. Descifrar fuera de GitHub con la clave privada `age` custodiada por el titular: `age -d -i clave.txt archivo.sql.gz.age | gunzip > dump.sql`.
-3. Restaurar en un entorno **aislado** (nunca sobre producción): crear base vacía aplicando las migraciones versionadas o restaurar el dump completo.
+3. Restaurar en un entorno **aislado** (nunca sobre producción): crear base vacía aplicando las migraciones versionadas o restaurar el dump completo. Cargar los datos con `PGOPTIONS='-c sereco.restoring=on'`, para que el trigger que siembra los módulos de cada organización no duplique filas que ya trae el respaldo.
 4. Verificar: conteos por tabla, checksum de `audit_events`, RLS activa en todas las tablas, un usuario sin membresía no ve datos, un administrador restaurado sí.
 5. Medir tiempos y pérdida real; registrar en `docs/audit/`.
 
@@ -28,7 +28,7 @@ La identidad (Auth) se recupera con `auth.users` y `auth.identities`; las sesion
 
 ## Simulacro DEV (T26, 2026-12-06)
 `bash scripts/dr-drill.sh` sobre Supabase local (Postgres 17): 51 proyectos, 55 eventos de auditoría y 14 tablas.
-Resultado: conteos idénticos en 14 tablas, checksum de auditoría idéntico, RLS activa en todas las tablas; tras restaurar, el administrador ve 51 proyectos y un usuario ajeno 0. Tiempos: backup 0,1 s; reconstrucción desde migraciones 9,1 s; restauración 0,1 s; dump 61 KiB.
+Resultado (repetido tras la migración 0006): conteos idénticos en 15 tablas, checksum de auditoría idéntico, RLS activa en todas las tablas; tras restaurar, el administrador ve 51 proyectos y un usuario ajeno 0. Tiempos: backup 0,1 s; reconstrucción desde migraciones 9,7 s; restauración 0,1 s; dump 62 KiB. El primer intento tras añadir la migración 0006 falló (filas de módulos duplicadas por el trigger de siembra) y se corrigió con `sereco.restoring`.
 **Limitación**: datos sintéticos y volumen pequeño; no prueba staging real ni Storage. T26 en staging queda pendiente.
 
 ## Responsables

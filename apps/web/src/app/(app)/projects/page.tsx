@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { show, statusLabel } from "@/server/format";
+import { notFound } from "next/navigation";
+import { featureEnabled } from "@/server/features";
 import { requireSession } from "@/server/session";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +16,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const orgId = projects?.[0]?.organization_id;
   const { data: memberships } = await client.from("organization_memberships").select("organization_id").eq("status", "active").limit(1);
   const org = orgId ?? memberships?.[0]?.organization_id;
+  if (org && !(await featureEnabled(client, org, "project_management_basic"))) notFound();
   const { data: canCreate } = org ? await client.rpc("check_permission", { p_organization_id: org, p_permission: "project.create" }) : { data: false };
   return (
     <>
