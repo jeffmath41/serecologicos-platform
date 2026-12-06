@@ -87,3 +87,14 @@
 - **Riesgos y bloqueos:** R-08 (Vercel Hobby prohíbe uso comercial: requiere decisión antes de producción), R-09, R-10; secretos `STAGING_DB_URL` y `BACKUP_AGE_RECIPIENT` pendientes; los workflows manuales/programados solo corren desde `main`.
 - **Costes autorizados:** ninguno.
 - **Siguiente acción:** filtros de auditoría en UI; `/settings/roles`, `/settings/organization`, `/profile`; T05 concurrente; T25/T29/T36/T40; versionar el prompt de aplicación; staging cuando el titular entregue los secretos.
+
+## Bloque 9 — Cierre de la Fase 01 (G3 completo en DEV, informes G4/G5)
+- **Requisitos afectados:** F01-07, F01-08, F01-10, F01-11, F01-14, F01-16, F01-17, F01-18
+- **Estado:** VERIFIED en DEV; evaluación de la fase CONDITIONAL (limitada a DEV)
+- **Cambios y archivos:** migración 0006 (feature_flags, `set_feature_flag`, `update_organization` con versión y auditoría); `/audit` con filtros, detalle y exportación; `/settings/organization`, `/settings/roles`, `/profile`; `server/features.ts` (módulo deshabilitado → 404 también por URL directa); `scripts/check-bundle-secrets.sh` y paso de CI; pruebas `security_0006`, `invitations-concurrency.test.ts`, `settings.spec.ts`; documentos de arquitectura, `SECRET_MANAGEMENT.md`, `PHASE_01_SECURITY_AUDIT.md`, `PHASE_01_ACCEPTANCE_REPORT.md`, `PHASE_01_COMPLETION_REPORT.md`.
+- **Comandos y resultados reales (2026-12-06):** lint y typecheck OK · unit 12/12 · `test:security` PASS · `test:integration` PASS (17 pruebas de API, cola y concurrencia) · E2E 12/12 (escritorio + móvil) · `check:bundle` PASS · `dr-drill` PASS (15 tablas; primer intento FAIL por siembra de módulos, corregido) · `pnpm audit` sin vulnerabilidades conocidas.
+- **Pruebas:** T05, T25, T29, T36 → PASS; T35 → FAIL (repositorio público); T32, T40 NOT_RUN; T01, T41, T48 BLOCKED.
+- **Decisiones y desviaciones:** subrutas de proyecto y `/system/jobs` integradas; matriz de roles de solo lectura; módulos futuros no habilitables por restricción de base de datos.
+- **Riesgos y bloqueos:** R-12 (repositorio público), R-11, R-08, R-09; hallazgos S-01 a S-05.
+- **Costes autorizados:** ninguno (planes gratuitos).
+- **Siguiente acción:** decisión sobre la visibilidad del repositorio; secretos de staging, migraciones, bootstrap y login real; restauración en staging; S-02 y S-03; revisión y aprobación humana (G5). No iniciar la Fase 02.
