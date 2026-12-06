@@ -37,6 +37,13 @@ Commit: ver historial de `feature/phase-01-foundation` (bloque G2). Suite: `pnpm
 | T28 | Build producción | PASS | `pnpm build` |
 | T34 | Redirección manipulada | PARTIAL | `next=//evil.example` neutralizado; callback OAuth real pendiente |
 | T37 | Exportación de auditoría | PASS (DB, unit, E2E) | permiso `audit.export`, registro AUDIT.EXPORTED, denegación registrada, CSV con neutralización de fórmulas; ORG_ADMIN → 403 |
-| T19–T26, T29, T32, T35, T36, T38, T40, T41, T48 | — | NOT_RUN | bloques posteriores o infraestructura externa |
+| T19 | Job exitoso | PASS (Supabase local) | resultado + JOB.CREATED/STARTED/COMPLETED; idempotencia |
+| T20 | Job fallido | PASS (Supabase local) | error_code visible |
+| T21 | Reintento | PASS (Supabase local) | backoff con jitter, límite de intentos, historial en job_attempts |
+| T22 | Dos workers | PASS (Supabase local) | una sola reclamación (SKIP LOCKED) |
+| T23 | Lease vencido | PASS (Supabase local) | recuperación; worker antiguo recibe `lease_lost` y no sobrescribe |
+| T24 | Payload inválido | PASS (Supabase local) | tipos y parámetros validados; nunca se ejecuta como código |
+| T38 | Worker deshabilitado | PASS (Supabase local, E2E) | enqueue rechazado sin worker vivo; /system muestra «Worker no habilitado» sin botón |
+| T25, T26, T29, T32, T35, T36, T40, T41, T48 | — | NOT_RUN | bloques posteriores o infraestructura externa |
 
 Comprobación de sensibilidad: se alteraron expectativas y se añadió una política permisiva de prueba; la suite falló en ambos casos (2026-12-06).

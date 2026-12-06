@@ -66,3 +66,13 @@
 - **Riesgos y bloqueos:** sin cambios.
 - **Costes autorizados:** ninguno.
 - **Siguiente acción:** filtros de auditoría y botón de exportación en UI; `/settings/roles`, `/settings/organization`, `/profile`; cola de trabajos y worker (F01-12); CI (F01-15).
+
+## Bloque 7 — Cola persistente y worker de prueba (F01-12)
+- **Requisitos afectados:** F01-12, F01-13 (estado), F01-17
+- **Estado:** VERIFIED en DEV local (capacidad de producción pendiente: no hay worker de producción autorizado)
+- **Cambios y archivos:** migración 0005 (jobs, job_attempts, worker_heartbeats, rol `sereco_worker`, `enqueue_job`/`cancel_job`/`retry_job`/`worker_status`, `private.claim_job`/`heartbeat_job`/`finish_job`); `services/workers` (Node 22 con strip-types, `pg`, handlers `system.*` sin IA ni acciones externas, `WORKER_ENABLED=false` por defecto); `/system`; `tests/integration/jobs.test.ts`.
+- **Comandos y resultados reales (2026-12-06):** integración 15/15 (API 6 + cola 9) + suites SQL PASS · seguridad PASS · E2E 10/10 · lint, typecheck, build OK.
+- **Decisiones y desviaciones:** el worker se conecta con un usuario de base de datos que hereda `sereco_worker` (solo EXECUTE de funciones de cola; sin acceso a tablas ni RPC humanas). Encolar exige worker vivo (latido < 2 min).
+- **Riesgos y bloqueos:** worker de producción y su credencial dependen de infraestructura corporativa (R-05).
+- **Costes autorizados:** ninguno.
+- **Siguiente acción:** CI (GitHub Actions) con escaneo de secretos y dependencias; filtros de auditoría en UI; perfil/organización/roles; respaldo y restauración (bloqueado sin Supabase gestionado).

@@ -122,3 +122,12 @@ test("ORG_ADMIN cannot export audit CSV (SPEC §9, T37)", async ({ page }) => {
   expect(res.status()).toBe(403);
   expect((await res.json()).error.code).toBe("PERMISSION_DENIED");
 });
+
+test("system page shows real worker state and offers no unrunnable jobs (T38)", async ({ page }) => {
+  await devLogin(page, "admin.e2e@test.invalid");
+  await expect(page.getByRole("heading", { name: "Panel" })).toBeVisible();
+  await page.goto("/system");
+  await expect(page.getByText("Worker no habilitado")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Ejecutar comprobación de salud" })).toHaveCount(0);
+  await expect(page.getByText("No habilitado en Fase 01")).toBeVisible();
+});
