@@ -22,3 +22,5 @@ supabase/.temp/
 *.dump
 *.sql.gz
 backups/
+apps/web/next-env.d.ts
+tests/e2e/.state.json

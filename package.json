@@ -1,0 +1,29 @@
+{
+  "name": "serecologicos-platform",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run --dir tests/unit",
+    "test:integration": "bash scripts/db-test.sh integration && bash scripts/supabase-test.sh && vitest run --dir tests/integration --no-file-parallelism",
+    "test:security": "bash scripts/db-test.sh security",
+    "test:e2e": "playwright test",
+    "build": "pnpm --filter @sereco/web build",
+    "check:bundle": "bash scripts/check-bundle-secrets.sh",
+    "db:reset": "bash scripts/db-reset.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@supabase/supabase-js": "2.120.0",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1",
+    "supabase": "3.5.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
