@@ -33,3 +33,14 @@
 - **Riesgos y bloqueos:** Drive en espera por decisión de Jeff Math (2026-12-06): expediente solo en GitHub. R-01 titular personal. Protección de `main` inactiva. Supabase/OAuth/Vercel sin titular.
 - **Costes autorizados:** ninguno.
 - **Siguiente acción:** capa de servidor (`requirePermission`, cliente Supabase SSR, errores API) y bootstrap idempotente; después UI y primer flujo vertical.
+
+## Bloque 4 — Capa de servidor y bootstrap
+- **Requisitos afectados:** F01-05 (parcial), F01-06, F01-07, F01-13, F01-15 (contratos)
+- **Estado:** IN_PROGRESS
+- **Cambios y archivos:** migración 0003 (`check_permission`, `private.bootstrap_organization`, invitaciones emitidas por sistema); `apps/web/src/server/` (`requirePermission`, `resolveContext`, contrato de errores §15, logger JSON con redacción, cliente Supabase SSR con clave publicable); rutas `/api/health/ready`, `/api/v1/me`; `docs/operations/USER_ADMINISTRATION.md`.
+- **Comandos y resultados reales (2026-12-06):** lint OK · typecheck OK · `pnpm test` 10/10 · `pnpm test:integration` PASS (bootstrap idempotente, nulos, fases no validadas, deshabilitado tras admin, ORG_ADMIN sin `audit.export`) · `pnpm test:security` PASS · build OK · arranque: `/api/health/live` 200, `/api/health/ready` 503 `not_configured`, `/api/v1/me` 503 `NOT_CONFIGURED` con request_id; cabeceras CSP/X-Frame-Options presentes.
+- **Pruebas:** T13 (API sin configuración/sesión) parcial; T28 PASS. Sin Supabase Auth real no hay sesión que probar.
+- **Decisiones y desviaciones:** ORG_ADMIN sin `audit.export` (SPEC §9; revisable). Clave secreta de Supabase no se usa en ninguna ruta.
+- **Riesgos y bloqueos:** igual que bloque 3. 
+- **Costes autorizados:** ninguno.
+- **Siguiente acción:** levantar Supabase local (CLI en Docker, DEV) para el primer flujo vertical con Auth real local; UI de login, dashboard y proyecto UBT.

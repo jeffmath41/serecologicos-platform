@@ -30,4 +30,4 @@ Fuente de verdad: `supabase/migrations/20261206000002_projects_audit_rls.sql` (t
 - Membresía suspendida/revocada u organización no activa ⇒ ningún permiso, aunque el token siga vigente (se evalúa en cada consulta).
 - Nadie puede cambiar su propio estado ni asignarse roles. Roles privilegiados (CHIEF_ARCHITECT, ORG_ADMIN) solo con `role.assign_privileged`; CHIEF_ARCHITECT no lo tiene. Se protege el último ORG_ADMIN activo.
 - No existen permisos de aprobación financiera ni de pagos en Fase 01. El agente de implementación no posee ningún rol.
-- Pendiente aprobación: ¿ORG_ADMIN debe tener `audit.export`? (hoy solo CHIEF_ARCHITECT y AUDITOR).
+- Decisión 2026-12-06 (revisable): se mantiene la matriz del SPEC §9; ORG_ADMIN lee la auditoría pero **no** la exporta. Exportan solo CHIEF_ARCHITECT y AUDITOR.
