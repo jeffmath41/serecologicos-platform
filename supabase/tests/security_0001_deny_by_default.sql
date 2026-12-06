@@ -1,18 +1,19 @@
--- Before G2 policies exist, anon and authenticated must not read or write anything.
+-- Without membership, authenticated users see nothing and cannot write directly; anon has no access.
 BEGIN;
 INSERT INTO public.organizations (name, slug, country_code, currency) VALUES ('Org', 'org', 'CO', 'COP');
 
 SET LOCAL ROLE authenticated;
-SELECT set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', true);
+SELECT set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', true) \g /dev/null
 DO $$ BEGIN
-  BEGIN
-    PERFORM 1 FROM public.organizations;
-    RAISE EXCEPTION 'authenticated could read organizations';
-  EXCEPTION WHEN insufficient_privilege THEN NULL;
-  END;
+  ASSERT (SELECT count(*) FROM public.organizations) = 0, 'non-member sees organizations';
   BEGIN
     INSERT INTO public.permissions (code, description) VALUES ('x.y', 'fabricated');
     RAISE EXCEPTION 'authenticated could insert permissions';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    UPDATE public.organizations SET name = 'x';
+    RAISE EXCEPTION 'authenticated could update organizations';
   EXCEPTION WHEN insufficient_privilege THEN NULL;
   END;
 END $$;

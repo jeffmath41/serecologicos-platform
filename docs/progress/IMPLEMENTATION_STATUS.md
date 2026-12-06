@@ -22,3 +22,14 @@
 - **Riesgos y bloqueos:** R-01 titular personal; protección de `main` inactiva; Drive bloqueado (conector en otra cuenta); Supabase/Vercel/GCP sin titular.
 - **Costes autorizados:** ninguno.
 - **Siguiente acción:** Bloque 3 — proyectos, auditoría transaccional, invitaciones y políticas RLS + `requirePermission` (G2).
+
+## Bloque 3 — RBAC/RLS, proyectos, invitaciones y auditoría transaccional (G2)
+- **Requisitos afectados:** F01-04, F01-06, F01-07, F01-08, F01-09 (DB), F01-11 (DB), F01-17
+- **Estado:** IN_PROGRESS — G2 de base de datos superado en DEV; servidor (`requirePermission`) y OAuth real pendientes
+- **Cambios y archivos:** `supabase/migrations/20261206000002_projects_audit_rls.sql` (projects, project_members, project_phases, invitations, audit_events, security_events; matriz rol→permiso; políticas RLS; RPC auditadas); `supabase/tests/security_0002_g2_authorization.sql`; `docs/architecture/PERMISSIONS_MATRIX.md`; `docs/progress/TEST_MATRIX.md`.
+- **Comandos y resultados reales (2026-12-06):** `pnpm test:integration` PASS · `pnpm test:security` PASS · prueba de sensibilidad: la suite falla al alterar expectativas o al añadir una política permisiva.
+- **Pruebas:** ver TEST_MATRIX (PASS en DB: T02–T04, T06–T18, T30, T31, T33, T39, T42–T44, T46, T47; PARTIAL: T05, T45).
+- **Decisiones y desviaciones:** mutaciones solo vía RPC SECURITY DEFINER; denegaciones devuelven error (sin excepción) para conservar `security_events`. Token de invitación = 2×UUIDv4 (244 bits) con hash SHA-256 nativo, sin depender del esquema de extensiones. Entrega de invitaciones manual por administrador (sin canal de envío aprobado).
+- **Riesgos y bloqueos:** Drive en espera por decisión de Jeff Math (2026-12-06): expediente solo en GitHub. R-01 titular personal. Protección de `main` inactiva. Supabase/OAuth/Vercel sin titular.
+- **Costes autorizados:** ninguno.
+- **Siguiente acción:** capa de servidor (`requirePermission`, cliente Supabase SSR, errores API) y bootstrap idempotente; después UI y primer flujo vertical.
