@@ -76,3 +76,14 @@
 - **Riesgos y bloqueos:** worker de producción y su credencial dependen de infraestructura corporativa (R-05).
 - **Costes autorizados:** ninguno.
 - **Siguiente acción:** CI (GitHub Actions) con escaneo de secretos y dependencias; filtros de auditoría en UI; perfil/organización/roles; respaldo y restauración (bloqueado sin Supabase gestionado).
+
+## Bloque 8 — Restricción de planes gratuitos, respaldo y recuperación
+- **Requisitos afectados:** F01-14 (respaldo/restauración), F01-15 (gobernanza del repositorio), F01-16 (despliegue staging)
+- **Estado:** IN_PROGRESS — simulacro DR VERIFIED en DEV; staging pendiente
+- **Cambios y archivos:** `scripts/dr-drill.sh`; `.github/workflows/staging-backup.yml` (pg_dump diario cifrado con age, artefacto 30 días); `docs/operations/DISASTER_RECOVERY.md`; `docs/progress/RISK_REGISTER.md` (R-02 aceptado, R-08, R-09, R-10).
+- **Comandos y resultados reales (2026-12-06):** `bash scripts/dr-drill.sh` PASS: 14 tablas con conteos idénticos, checksum de auditoría idéntico, RLS conservada (admin 51 filas, externo 0). Tiempos: respaldo 0,1 s, reconstrucción 9,1 s, restauración 0,1 s; volcado 61 KiB.
+- **Pruebas:** T26 PARTIAL (DEV PASS; staging NOT_RUN).
+- **Decisiones y desviaciones:** decisión del titular (2026-12-06): todo en planes gratuitos (GitHub Free, Supabase Free, Vercel Hobby). `main` sin protección (no disponible en GitHub Free para repos privados): nunca push directo, todo vía PR. Supabase Free no tiene respaldos automáticos ni PITR: se sustituye por respaldo propio cifrado, que además evita la pausa por inactividad.
+- **Riesgos y bloqueos:** R-08 (Vercel Hobby prohíbe uso comercial: requiere decisión antes de producción), R-09, R-10; secretos `STAGING_DB_URL` y `BACKUP_AGE_RECIPIENT` pendientes; los workflows manuales/programados solo corren desde `main`.
+- **Costes autorizados:** ninguno.
+- **Siguiente acción:** filtros de auditoría en UI; `/settings/roles`, `/settings/organization`, `/profile`; T05 concurrente; T25/T29/T36/T40; versionar el prompt de aplicación; staging cuando el titular entregue los secretos.

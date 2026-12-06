@@ -44,6 +44,7 @@ Commit: ver historial de `feature/phase-01-foundation` (bloque G2). Suite: `pnpm
 | T23 | Lease vencido | PASS (Supabase local) | recuperación; worker antiguo recibe `lease_lost` y no sobrescribe |
 | T24 | Payload inválido | PASS (Supabase local) | tipos y parámetros validados; nunca se ejecuta como código |
 | T38 | Worker deshabilitado | PASS (Supabase local, E2E) | enqueue rechazado sin worker vivo; /system muestra «Worker no habilitado» sin botón |
-| T25, T26, T29, T32, T35, T36, T40, T41, T48 | — | NOT_RUN | bloques posteriores o infraestructura externa |
+| T26 | `scripts/dr-drill.sh` | PARTIAL | DEV PASS (conteos, checksum de auditoría y RLS idénticos); staging NOT_RUN |
+| T25, T29, T32, T35, T36, T40, T41, T48 | — | NOT_RUN | bloques posteriores o infraestructura externa |
 
 Comprobación de sensibilidad: se alteraron expectativas y se añadió una política permisiva de prueba; la suite falló en ambos casos (2026-12-06).
