@@ -7,12 +7,12 @@ Commit: ver historial de `feature/phase-01-foundation` (bloque G2). Suite: `pnpm
 |---|---|---|---|
 | T01 | Usuario autorizado OAuth | NOT_RUN | Recorrido completo con Supabase Auth local (contraseña DEV) PASS en navegador; Google OAuth real bloqueado (R-05) |
 | T02 | Sin invitación | PASS (DB, API, E2E) | redirige a /access-denied; URL directa 404 |
-| T03 | Suspendido con token previo | PASS (DB, API) | con el JWT vigente de Supabase Auth local |
+| T03 | Suspendido con token previo | PASS (DB, API, E2E) | sesión abierta pierde acceso tras suspensión (404) |
 | T04 | Invitación caducada | PASS (DB) | INVITATION_EXPIRED |
-| T05 | Invitación reutilizada/concurrente | PARTIAL | reuso secuencial rechazado; concurrencia real (dos sesiones) pendiente; usa `FOR UPDATE` |
-| T06 | Crear proyecto | PASS (DB) | persistencia + PROJECT.CREATED |
+| T05 | Invitación reutilizada/concurrente | PARTIAL | reuso rechazado en DB y E2E; concurrencia real (dos sesiones simultáneas) pendiente; usa `FOR UPDATE` |
+| T06 | Crear proyecto | PASS (DB, E2E) | persistencia + PROJECT.CREATED |
 | T07 | Editar proyecto | PASS (DB) | validación, versión y auditoría |
-| T08 | Archivar proyecto | PASS (DB) | historial conservado, proyecto legible, inmutable |
+| T08 | Archivar proyecto | PASS (DB, E2E) | confirmación escrita + motivo; historial conservado |
 | T09 | Acceso entre organizaciones | PASS (DB) | lectura, escritura, creación, suspensión y perfiles |
 | T10 | Proyecto no asignado | PASS (DB, API, E2E) | |
 | T11 | Escalada de roles | PASS (DB) | autoescalada y asignación privilegiada denegadas |
@@ -30,12 +30,13 @@ Commit: ver historial de `feature/phase-01-foundation` (bloque G2). Suite: `pnpm
 | T42 | Arquitecto sin asignación individual | PASS (DB) | |
 | T43 | Arquitecto en otra organización | PASS (DB) | |
 | T44 | Arquitecto modifica auditoría | PASS (DB) | |
-| T45 | Arquitecto exporta auditoría | PARTIAL | lectura y permiso PASS; exportación CSV pendiente (UI/API) |
+| T45 | Arquitecto exporta auditoría | PARTIAL | RPC `export_audit_events` + CSV probado con rol AUDITOR con alcance; prueba específica del arquitecto pendiente de identidad verificada |
 | T46 | Arquitecto autoasigna roles / aprueba pagos | PASS (DB) | no existen permisos de aprobación |
 | T47 | Arquitecto suspendido | PASS (DB) | |
 | T27 | Navegación móvil/teclado | PARTIAL | flujo en viewport Pixel 7 y enlace de salto con teclado PASS; auditoría de accesibilidad completa pendiente |
 | T28 | Build producción | PASS | `pnpm build` |
 | T34 | Redirección manipulada | PARTIAL | `next=//evil.example` neutralizado; callback OAuth real pendiente |
-| T19–T26, T29, T32, T35–T38, T40, T41, T48 | — | NOT_RUN | bloques posteriores o infraestructura externa |
+| T37 | Exportación de auditoría | PASS (DB, unit, E2E) | permiso `audit.export`, registro AUDIT.EXPORTED, denegación registrada, CSV con neutralización de fórmulas; ORG_ADMIN → 403 |
+| T19–T26, T29, T32, T35, T36, T38, T40, T41, T48 | — | NOT_RUN | bloques posteriores o infraestructura externa |
 
 Comprobación de sensibilidad: se alteraron expectativas y se añadió una política permisiva de prueba; la suite falló en ambos casos (2026-12-06).

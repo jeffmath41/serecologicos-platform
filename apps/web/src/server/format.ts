@@ -28,3 +28,9 @@ export function show(value: string | null | undefined): string {
 export function formatDateTime(iso: string, timeZone = "America/Bogota"): string {
   return new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeStyle: "short", timeZone }).format(new Date(iso));
 }
+
+/** Embedded PostgREST relations may arrive as an object or a one-element array. */
+export function one<T>(value: unknown): T | null {
+  if (Array.isArray(value)) return (value[0] as T | undefined) ?? null;
+  return (value as T | null) ?? null;
+}

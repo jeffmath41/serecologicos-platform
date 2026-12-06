@@ -55,3 +55,14 @@
 - **Riesgos y bloqueos:** R-01, R-02, R-03 (Drive en espera), R-05 (Google OAuth/Supabase/Vercel sin titular), R-06.
 - **Costes autorizados:** ninguno.
 - **Siguiente acción:** G3 — proyectos (crear/listar/miembros/estado/archivar en UI), administración de usuarios e invitaciones, filtros y exportación CSV segura de auditoría, estados vacío/error.
+
+## Bloque 6 — G3 parcial: gestión en la interfaz y exportación de auditoría
+- **Requisitos afectados:** F01-06, F01-09, F01-10, F01-11
+- **Estado:** IN_PROGRESS
+- **Cambios y archivos:** migración 0004 (`export_audit_events`, registra AUDIT.EXPORTED); `/api/v1/audit/export` (CSV UTF-8, neutralización de fórmulas); `/projects` (búsqueda y filtro por estado), `/projects/new`, ficha con cambio de estado (transiciones permitidas + motivo), miembros (asignar/retirar), archivado con confirmación escrita; `/settings/users` (listado, invitación con código mostrado una sola vez, suspender/revocar/reactivar, asignar/retirar roles con motivo).
+- **Comandos y resultados reales (2026-12-06):** unit 12/12 · integración (Postgres+shim, Supabase local, API 6/6) PASS · seguridad PASS · E2E 9/9 (desktop + móvil) · lint, typecheck y build OK.
+- **Pruebas:** T03, T05 (parcial), T06, T08, T37 ampliadas a E2E.
+- **Decisiones y desviaciones:** ORG_ADMIN no exporta auditoría (SPEC §9). Los formularios se reinician tras cada envío (comportamiento de React 19).
+- **Riesgos y bloqueos:** sin cambios.
+- **Costes autorizados:** ninguno.
+- **Siguiente acción:** filtros de auditoría y botón de exportación en UI; `/settings/roles`, `/settings/organization`, `/profile`; cola de trabajos y worker (F01-12); CI (F01-15).

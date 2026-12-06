@@ -5,7 +5,9 @@ import { requireSession } from "@/server/session";
 
 const NAV = [
   { href: "/dashboard", label: "Panel" },
+  { href: "/projects", label: "Proyectos" },
   { href: "/audit", label: "Auditoría" },
+  { href: "/settings/users", label: "Usuarios" },
 ];
 
 export default async function AppLayout({ children }: { children: ReactNode }) {

@@ -25,3 +25,6 @@ input, textarea { font:inherit; padding:8px; border:1px solid var(--line); borde
 .auth-page { display:grid; place-items:center; min-height:100vh; padding:16px; } .auth-card { width:100%; max-width:420px; }
 .dev-login { margin-top:16px; border-top:1px dashed var(--line); padding-top:12px; }
 @media (max-width: 760px) { .body { flex-direction:column; } .sidebar { width:auto; border-right:0; border-bottom:1px solid var(--line); } .sidebar ul { display:flex; gap:8px; } .table { display:block; overflow-x:auto; } }
+.secret { border-color:#8a5a00; background:#fffaf0; } .token { display:block; word-break:break-all; padding:8px; background:#fff; border:1px solid var(--line); }
+.inline-form .form { max-width:none; } select { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; }
+.grid2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
