@@ -1,0 +1,55 @@
+# Daily encrypted logical backup of the STAGING database (Supabase Free has no automatic backups).
+# Free-only: GitHub Actions minutes and artifacts of this private repository. The dump is encrypted
+# with `age` to a public key (secret BACKUP_AGE_RECIPIENT); the private key never enters GitHub.
+# The daily connection also counts as database activity, avoiding the 7-day Free-plan pause.
+# Scheduled workflows run only from the default branch (main).
+name: Staging backup
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # 04:17 America/Bogota
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 20
+    steps:
+      - name: Check configuration
+        env:
+          STAGING_DB_URL: ${{ secrets.STAGING_DB_URL }}
+          AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
+        run: |
+          test -n "$STAGING_DB_URL" || { echo "STAGING_DB_URL missing"; exit 1; }
+          case "$AGE_RECIPIENT" in age1*) ;; *) echo "BACKUP_AGE_RECIPIENT missing or invalid"; exit 1;; esac
+      - name: Install age
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+      - name: Dump (schema + data of public/private, auth users) and encrypt
+        env:
+          STAGING_DB_URL: ${{ secrets.STAGING_DB_URL }}
+          AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
+        run: |
+          set -euo pipefail
+          umask 077
+          stamp=$(date -u +%Y%m%dT%H%M%SZ)
+          docker run --rm -e PGCONNECT_TIMEOUT=20 postgres:17 \
+            pg_dump "$STAGING_DB_URL" --no-owner --no-privileges \
+              --table='public.*' --table='private.*' --table=auth.users --table=auth.identities \
+              --exclude-table-data='public.worker_heartbeats' \
+            | gzip -9 | age -r "$AGE_RECIPIENT" > "staging-$stamp.sql.gz.age"
+          sha256sum "staging-$stamp.sql.gz.age" > "staging-$stamp.sha256"
+          ls -l staging-*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staging-backup
+          path: staging-*
+          retention-days: 30
+          if-no-files-found: error
