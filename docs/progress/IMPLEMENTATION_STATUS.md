@@ -11,3 +11,14 @@
 - **Riesgos y bloqueos:** expediente Drive en ingetechcol@gmail.com no accesible desde el conector actual (conectado a otra cuenta). Prompt de aplicación aún no versionado en `specs/`. MASTER SPEC inexistente.
 - **Costes autorizados:** ninguno.
 - **Siguiente acción:** Etapa B (ADR, versiones verificadas, scaffold) → G1.
+
+## Bloque 2 — Etapa B: arquitectura, scaffold y migración inicial (G1)
+- **Requisitos afectados:** F01-02, F01-04 (parcial), F01-07 (catálogo), F01-13 (liveness), F01-14 (cabeceras), F01-17
+- **Estado:** IN_PROGRESS (G1 técnico superado en DEV; ADR sin aprobar)
+- **Cambios y archivos:** ADR-001..006; workspace pnpm; `apps/web` (Next.js 16.5, TS estricto, validación de entorno, `/api/health/live`, cabeceras de seguridad); `supabase/migrations/20261206000001_core_identity_and_rbac.sql`; shim DEV; `scripts/db-reset.sh`, `scripts/db-test.sh`; pruebas unitarias y SQL; `docs/operations/REMOTE_DEVELOPMENT.md`.
+- **Comandos y resultados reales (2026-12-06):** `pnpm install --frozen-lockfile` OK · `pnpm lint` 0 problemas · `pnpm typecheck` OK · `pnpm test` 3/3 · `pnpm test:integration` PASS (migración aplicada en DB vacía, catálogo, RLS activado en todas las tablas, FK compuesta y trigger de alcance rechazan cruces entre organizaciones) · `pnpm test:security` PASS (anon/authenticated sin acceso antes de políticas) · `pnpm build` OK.
+- **Pruebas:** T28 PASS (build DEV). T15 parcial (FK compuesta en membership_roles). Resto NOT_RUN.
+- **Decisiones y desviaciones:** DB DEV es PostgreSQL 16 con shim de Supabase, no Supabase real (ADR-002). TypeScript 6.0.3 por compatibilidad con eslint-config-next. Sin Tailwind/Radix aún: se añadirán con la UI real (G3).
+- **Riesgos y bloqueos:** R-01 titular personal; protección de `main` inactiva; Drive bloqueado (conector en otra cuenta); Supabase/Vercel/GCP sin titular.
+- **Costes autorizados:** ninguno.
+- **Siguiente acción:** Bloque 3 — proyectos, auditoría transaccional, invitaciones y políticas RLS + `requirePermission` (G2).

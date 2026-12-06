@@ -1,0 +1,21 @@
+{
+  "name": "serecologicos-platform",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run --dir tests/unit",
+    "test:integration": "bash scripts/db-test.sh integration",
+    "test:security": "bash scripts/db-test.sh security",
+    "test:e2e": "echo 'NOT_RUN: E2E pendiente (G3)' && exit 1",
+    "build": "pnpm --filter @sereco/web build",
+    "db:reset": "bash scripts/db-reset.sh"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2",
+    "typescript": "6.0.3"
+  }
+}
