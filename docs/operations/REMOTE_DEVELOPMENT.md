@@ -26,3 +26,13 @@ pnpm build
 `pnpm test:e2e` sale con NOT_RUN hasta G3 (no se marca como aprobado).
 
 Si el daemon de Docker no está activo en la VM: `sudo dockerd &`.
+
+## Supabase local (DEV)
+```
+pnpm exec supabase start            # Postgres 17 + Auth + PostgREST + Storage en Docker
+pnpm exec supabase status -o env    # claves LOCALES de demostración (no son secretos corporativos; no se versionan)
+```
+Crear `apps/web/.env.local` (ignorado por git) con `APP_ENV=development`, `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` del stack local.
+
+`pnpm test:integration` = suites SQL en Postgres+shim, suites SQL en Supabase local y prueba de API del flujo vertical.
+`PW_CHROME_PATH=/usr/bin/google-chrome pnpm build && pnpm test:e2e` = E2E en navegador (desktop y móvil). Ambas reinician la base LOCAL.

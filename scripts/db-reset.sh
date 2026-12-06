@@ -3,7 +3,7 @@
 # apply the Supabase shim plus every migration in order. Synthetic data only.
 set -euo pipefail
 CONTAINER="${SERECO_DB_CONTAINER:-sereco-dev-db}"
-PORT="${SERECO_DB_PORT:-54329}"
+PORT="${SERECO_DB_PORT:-54339}"
 IMAGE="postgres:16"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 

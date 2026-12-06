@@ -3,19 +3,24 @@
   "private": true,
   "version": "0.0.0",
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "lint": "pnpm -r --if-present lint",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "vitest run --dir tests/unit",
-    "test:integration": "bash scripts/db-test.sh integration",
+    "test:integration": "bash scripts/db-test.sh integration && bash scripts/supabase-test.sh && vitest run --dir tests/integration",
     "test:security": "bash scripts/db-test.sh security",
-    "test:e2e": "echo 'NOT_RUN: E2E pendiente (G3)' && exit 1",
+    "test:e2e": "playwright test",
     "build": "pnpm --filter @sereco/web build",
     "db:reset": "bash scripts/db-reset.sh"
   },
   "devDependencies": {
-    "vitest": "5.1.2",
-    "typescript": "6.0.3"
+    "@playwright/test": "1.65.2",
+    "@supabase/supabase-js": "2.120.0",
+    "supabase": "3.5.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   }
 }

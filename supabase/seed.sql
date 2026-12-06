@@ -1,0 +1,2 @@
+-- DEV/TEST seed. Intentionally empty: synthetic identities are created by test scripts and the
+-- corporate bootstrap (private.bootstrap_organization) is a separate, explicit procedure.

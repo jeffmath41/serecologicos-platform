@@ -44,3 +44,14 @@
 - **Riesgos y bloqueos:** igual que bloque 3. 
 - **Costes autorizados:** ninguno.
 - **Siguiente acción:** levantar Supabase local (CLI en Docker, DEV) para el primer flujo vertical con Auth real local; UI de login, dashboard y proyecto UBT.
+
+## Bloque 5 — Primer flujo vertical (Supabase local + interfaz)
+- **Requisitos afectados:** F01-05 (parcial), F01-06, F01-09, F01-10 (parcial), F01-11, F01-17
+- **Estado:** IN_PROGRESS — flujo vertical VERIFIED en DEV local; OAuth corporativo pendiente
+- **Cambios y archivos:** `supabase/config.jsonc` (registro público deshabilitado; studio, realtime, SMTP local, edge y analytics apagados; redirect `/auth/callback`), `supabase/seed.sql` (vacío), `scripts/supabase-test.sh`; interfaz: `proxy.ts` (sesión), `/login` (Google + acceso DEV sintético solo con APP_ENV=development y Supabase en loopback), `/auth/callback` (PKCE, redirección relativa), `/access-denied`, `/dashboard`, `/projects/[id]` (ficha, etapas no validadas, edición con motivo, historial), `/audit`, `/invitations/accept`; pruebas `tests/integration/vertical-flow.test.ts`, `tests/e2e/*`, `playwright.config.ts`.
+- **Comandos y resultados reales (2026-12-06):** `supabase start` aplicó 0001–0003 en Postgres 17 · suites SQL PASS en Supabase local · `vitest tests/integration` 6/6 · `PW_CHROME_PATH=/usr/bin/google-chrome pnpm test:e2e` 7/7 (desktop + móvil) · lint, typecheck, unit 10/10, build OK.
+- **Recorrido verificado:** usuario autorizado entra → ve UBT en borrador con datos desconocidos explícitos → edita con motivo → la transacción persiste y audita → el evento aparece en historial y en /audit → usuario sin membresía es rechazado (UI, URL directa 404, API vacía).
+- **Decisiones y desviaciones:** CSS propio sobrio en lugar de Tailwind/Radix por ahora (sin dependencias adicionales; revisable en G3). Playwright usa el Chrome del entorno (la descarga de navegadores está bloqueada por el proxy).
+- **Riesgos y bloqueos:** R-01, R-02, R-03 (Drive en espera), R-05 (Google OAuth/Supabase/Vercel sin titular), R-06.
+- **Costes autorizados:** ninguno.
+- **Siguiente acción:** G3 — proyectos (crear/listar/miembros/estado/archivar en UI), administración de usuarios e invitaciones, filtros y exportación CSV segura de auditoría, estados vacío/error.
