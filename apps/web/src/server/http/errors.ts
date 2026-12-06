@@ -51,6 +51,8 @@ export function fromRpcCode(code: string): ApiError {
   switch (code) {
     case "UNAUTHENTICATED":
       return new ApiError("UNAUTHENTICATED");
+    case "RATE_LIMITED":
+      return new ApiError("RATE_LIMITED");
     case "NOT_FOUND":
     case "INVITATION_INVALID":
       return new ApiError("NOT_FOUND");

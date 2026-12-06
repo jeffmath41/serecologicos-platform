@@ -4,6 +4,7 @@ Formato basado en Keep a Changelog. Versionado semántico.
 
 ## [Unreleased]
 ### Added
+- Prompt de aplicación de la Fase 01 versionado en `specs/`. Límites de solicitudes por usuario en la base de datos y CSP con nonce por solicitud.
 - Cierre de la Fase 01 en DEV: filtros y exportación de auditoría en la interfaz, configuración de organización auditada, matriz de roles, perfil, módulos por organización (los futuros no se pueden habilitar), pruebas de concurrencia de invitaciones, escaneo de secretos del bundle y de caché.
 - Respaldo diario cifrado de staging, simulacro de recuperación y documentación de planes gratuitos.
 - Cola persistente con worker de prueba, CI con Supabase local efímero y E2E.

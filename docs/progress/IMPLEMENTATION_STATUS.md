@@ -98,3 +98,13 @@
 - **Riesgos y bloqueos:** R-12 (repositorio público), R-11, R-08, R-09; hallazgos S-01 a S-05.
 - **Costes autorizados:** ninguno (planes gratuitos).
 - **Siguiente acción:** decisión sobre la visibilidad del repositorio; secretos de staging, migraciones, bootstrap y login real; restauración en staging; S-02 y S-03; revisión y aprobación humana (G5). No iniciar la Fase 02.
+
+## Bloque 10 — Prompt versionado y endurecimiento (S-02, S-03)
+- **Requisitos afectados:** F01-14, F01-18
+- **Estado:** VERIFIED en DEV
+- **Cambios y archivos:** `specs/01_APPLICATION_PROMPT_PHASE_01.md` (copia literal del prompt entregado con el SPEC; sha256 del cuerpo `07b3dfbe…05eb4b`); migración 0007 (límites persistentes por usuario en la base: aceptar invitación 10/15 min, invitar 30/h, crear proyecto 30/h, exportar auditoría 20/h, encolar 60/h; exceso → RATE_LIMITED, 429 y `security_events`); `server/http/csp.ts` y `proxy.ts` (CSP con nonce por solicitud y `strict-dynamic`, sin `unsafe-inline`); layout raíz siempre dinámico; pruebas `security_0007_rate_limits.sql` y E2E «S-03».
+- **Comandos y resultados reales (2026-12-06):** lint y typecheck OK · `test:security` PASS · `test:integration` PASS (17) · E2E 13/13 sin violaciones de CSP · `dr-drill` PASS (el límite de creación redujo el set sintético a 26 proyectos).
+- **Decisiones y desviaciones:** las RPC sensibles se movieron a `private.*_impl` y se envolvieron, sin copiar su lógica.
+- **Riesgos y bloqueos:** S-01 (repositorio público), S-04, S-05.
+- **Costes autorizados:** ninguno.
+- **Siguiente acción:** staging y aprobación humana.

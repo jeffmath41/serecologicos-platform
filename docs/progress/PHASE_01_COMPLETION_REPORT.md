@@ -20,14 +20,14 @@ Fundación de la plataforma: identidad, organizaciones, RBAC/RLS, proyecto UBT E
 - PROD: no existe. No se desplegó nada.
 
 ## 4. Requisitos
-Ver `docs/progress/REQUIREMENTS_TRACEABILITY.md`. 11 de 18 están VERIFIED en DEV. BLOCKED: F01-01 (propiedad y privacidad), F01-03 (entornos) y F01-05 (OAuth real). IN_PROGRESS: F01-13 (estado y alertas), F01-14 (S-02, S-03), F01-16 (restauración en staging) y F01-18 (Drive y prompt). Ninguno está APPROVED.
+Ver `docs/progress/REQUIREMENTS_TRACEABILITY.md`. 12 de 18 están VERIFIED en DEV. BLOCKED: F01-01 (propiedad y privacidad), F01-03 (entornos) y F01-05 (OAuth real). IN_PROGRESS: F01-13 (estado y alertas), F01-16 (restauración en staging) y F01-18 (Drive). Ninguno está APPROVED.
 
 ## 5. Pruebas
 48 casos: 38 PASS · 4 PARTIAL · 3 BLOCKED · 2 NOT_RUN · 1 FAIL (T35). Detalle en `TEST_MATRIX.md`.
-Comandos (2026-12-06, DEV): lint, typecheck, unit 12/12, `test:security` PASS, `test:integration` PASS (SQL + 17 de API/cola/concurrencia), E2E 12/12, `check:bundle` PASS, `dr-drill` PASS, `pnpm audit` sin vulnerabilidades conocidas. CI de GitHub Actions en verde en cada PR.
+Comandos (2026-12-06, DEV): lint, typecheck, unit 12/12, `test:security` PASS (incluye límites de solicitudes), `test:integration` PASS (SQL + 17 de API/cola/concurrencia), E2E 13/13, `check:bundle` PASS, `dr-drill` PASS, `pnpm audit` sin vulnerabilidades conocidas. CI de GitHub Actions en verde en cada PR.
 
 ## 6. Seguridad
-Ver `docs/audit/PHASE_01_SECURITY_AUDIT.md`. No hay hallazgos críticos en el código. Abiertos: S-01 repositorio público (alta), S-02 sin límite de solicitudes, S-03 CSP parcial, S-04 OAuth sin probar, S-05 cuentas personales.
+Ver `docs/audit/PHASE_01_SECURITY_AUDIT.md`. No hay hallazgos críticos en el código. Abiertos: S-01 repositorio público (alta), S-04 OAuth sin probar, S-05 cuentas personales. Corregidos en DEV: S-02 (límites de solicitudes en la base) y S-03 (CSP con nonce).
 
 ## 7. Evidencias y capturas
 Las evidencias son los logs de CI del PR #1 y los comandos de §5. No se adjuntan capturas: todas las pantallas probadas usan datos sintéticos de DEV y el E2E las verifica de forma automática.
@@ -38,12 +38,10 @@ Las evidencias son los logs de CI del PR #1 y los comandos de §5. No se adjunta
 - GitHub Free no permite proteger `main` en repositorios privados (R-02).
 
 ## 9. Deuda técnica y limitaciones
-- Sin límite de solicitudes propio (S-02) y CSP sin `script-src` (S-03).
 - Eventos AUTH.* no replicados en auditoría (S-06).
 - La configuración de etapas del proyecto no se edita desde la interfaz: las 5 etapas iniciales están marcadas como no validadas.
 - Subrutas de proyecto y `/system/jobs` integradas en una sola página; `/api/system/status` no existe.
 - `packages/*` no se creó porque no hay código compartido real (permitido por §5).
-- Prompt de aplicación sin versionar en `specs/`: no está disponible en el expediente del proyecto.
 - Planes gratuitos: Vercel Hobby no permite uso comercial (R-08); Supabase Free sin backups automáticos ni PITR y con pausa por inactividad (R-09); cuotas (R-10).
 
 ## 10. Costes
@@ -55,7 +53,7 @@ Visibilidad del repositorio · hosting de producción compatible con uso comerci
 ## 12. Recomendaciones
 1. Volver el repositorio a privado.
 2. Completar staging (migraciones, bootstrap, login real, respaldo y restauración) antes de pedir el PASS.
-3. Corregir S-02 y S-03 antes de cualquier dato real.
+3. Repetir en staging las pruebas de CSP y límites de solicitudes con Google real.
 4. No iniciar la Fase 02 hasta la aprobación de G5.
 
 ## 13. Evaluación

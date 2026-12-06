@@ -1,6 +1,6 @@
 # Esquema de base de datos — Fase 01
 
-Fuente de verdad: `supabase/migrations/` (0001 a 0006), que se aplican en orden sobre una base vacía. Este documento resume; ante diferencias manda la migración.
+Fuente de verdad: `supabase/migrations/` (0001 a 0007), que se aplican en orden sobre una base vacía. Este documento resume; ante diferencias manda la migración.
 
 | Migración | Contenido |
 |---|---|
@@ -10,6 +10,7 @@ Fuente de verdad: `supabase/migrations/` (0001 a 0006), que se aplican en orden 
 | 0004 audit_export | `public.export_audit_events` (máximo 366 días y 5.000 filas; registra AUDIT.EXPORTED) |
 | 0005 job_queue | jobs, job_attempts, worker_heartbeats, rol `sereco_worker`; `enqueue_job`, `cancel_job`, `retry_job`, `worker_status`; funciones privadas del worker |
 | 0006 feature_flags_and_organization | feature_flags (11 claves; las futuras no se pueden habilitar), siembra por organización, `set_feature_flag`, `organizations.version`, `update_organization` |
+| 0007 rate_limits | `private.rate_limit_counters` y `private.rate_limit_hit` (ventana fija por usuario); las RPC sensibles se movieron a `private.*_impl` y se envolvieron con el límite |
 
 ## Reglas transversales
 - Toda tabla de `public` tiene RLS. Solo existen políticas SELECT; las escrituras pasan por RPC con `search_path=''`.

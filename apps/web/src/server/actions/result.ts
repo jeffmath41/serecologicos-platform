@@ -27,6 +27,7 @@ const MESSAGES: Record<string, string> = {
   ROLE_NOT_FOUND: "El rol no existe.",
   VALIDATION_FAILED: "Los datos no son válidos.",
   FIELD_NOT_ALLOWED: "Se intentó modificar un campo no permitido.",
+  RATE_LIMITED: "Demasiadas solicitudes seguidas. Espera unos minutos e inténtalo de nuevo.",
   MODULE_NOT_AVAILABLE: "Ese módulo no está disponible en la Fase 01.",
 };
 

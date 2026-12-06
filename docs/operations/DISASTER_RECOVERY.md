@@ -27,8 +27,8 @@ Restricción del titular (2026-12-06): **solo planes gratuitos** (Supabase Free,
 La identidad (Auth) se recupera con `auth.users` y `auth.identities`; las sesiones activas no se restauran (los usuarios vuelven a iniciar sesión). Secretos y claves no están en el dump.
 
 ## Simulacro DEV (T26, 2026-12-06)
-`bash scripts/dr-drill.sh` sobre Supabase local (Postgres 17): 51 proyectos, 55 eventos de auditoría y 14 tablas.
-Resultado (repetido tras la migración 0006): conteos idénticos en 15 tablas, checksum de auditoría idéntico, RLS activa en todas las tablas; tras restaurar, el administrador ve 51 proyectos y un usuario ajeno 0. Tiempos: backup 0,1 s; reconstrucción desde migraciones 9,7 s; restauración 0,1 s; dump 62 KiB. El primer intento tras añadir la migración 0006 falló (filas de módulos duplicadas por el trigger de siembra) y se corrigió con `sereco.restoring`.
+`bash scripts/dr-drill.sh` sobre Supabase local (Postgres 17), con datos sintéticos en 15 tablas: 26 proyectos (por debajo del límite de creación por usuario de la migración 0007) y sus eventos de auditoría.
+Resultado (repetido tras las migraciones 0006 y 0007): conteos idénticos en 15 tablas, checksum de auditoría idéntico, RLS activa en todas las tablas; tras restaurar, el administrador ve 26 proyectos y un usuario ajeno 0. Tiempos: backup 0,2 s; reconstrucción desde migraciones 9,2 s; restauración 0,1 s; dump 41 KiB. El primer intento tras añadir la migración 0006 falló (filas de módulos duplicadas por el trigger de siembra) y se corrigió con `sereco.restoring`.
 **Limitación**: datos sintéticos y volumen pequeño; no prueba staging real ni Storage. T26 en staging queda pendiente.
 
 ## Responsables

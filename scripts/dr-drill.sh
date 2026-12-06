@@ -24,7 +24,8 @@ BEGIN;
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub', 'd1000000-0000-0000-0000-000000000001', true) \g /dev/null
 SELECT public.accept_invitation('$TOKEN') \g /dev/null
-SELECT public.create_project((SELECT id FROM public.organizations WHERE slug='serecologicos'), 'DR-'||g, 'Proyecto DR '||g, 'industrial_biotransformation') FROM generate_series(1,50) g \g /dev/null
+-- 25 projects: below the per-user creation limit (30/h, migration 0007).
+SELECT public.create_project((SELECT id FROM public.organizations WHERE slug='serecologicos'), 'DR-'||g, 'Proyecto DR '||g, 'industrial_biotransformation') FROM generate_series(1,25) g \g /dev/null
 SELECT public.update_project(id, version, '{"description":"dato sintético DR"}', 'prueba DR') FROM public.projects WHERE code = 'UBT-EL-TUNAL' \g /dev/null
 COMMIT;
 SQL

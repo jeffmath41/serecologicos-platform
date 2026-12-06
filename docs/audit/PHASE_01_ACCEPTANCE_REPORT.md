@@ -17,8 +17,8 @@ Alcance de la aceptación condicional:
 | G0 Propiedad, Drive, entorno, alcance | CONDITIONAL | titular designado (cuenta personal, R-01); Drive en pausa (R-03); entorno cloud aceptado; repositorio público (R-12) |
 | G1 Build y DB reproducible | PASS | 6 migraciones sobre base vacía en Postgres 16 y Supabase local; build OK |
 | G2 Pruebas críticas de seguridad | PASS en DEV | T09–T18, T30, T31, T39, T42–T44, T46, T47 |
-| G3 E2E y móvil | PASS en DEV | 12 E2E (escritorio y Pixel 7); accesibilidad completa pendiente (T27 parcial) |
-| G4 Restauración y seguridad | CONDITIONAL | simulacro DEV PASS; staging NOT_RUN; hallazgos S-01 a S-05 |
+| G3 E2E y móvil | PASS en DEV | 13 E2E (escritorio y Pixel 7); accesibilidad completa pendiente (T27 parcial) |
+| G4 Restauración y seguridad | CONDITIONAL | simulacro DEV PASS; staging NOT_RUN; hallazgos abiertos S-01, S-04, S-05 (S-02 y S-03 corregidos) |
 | G5 Aceptación humana | PENDIENTE | requiere revisión del PR y aprobación del titular |
 
 ## Resultados de pruebas
@@ -29,7 +29,7 @@ Alcance de la aceptación condicional:
 2. Migraciones aplicadas en staging, bootstrap del administrador y login real con Google (T01, T34).
 3. Respaldo de staging configurado y una restauración en entorno aislado (T26).
 4. Ingreso real de Giovanny con verificación en dos pasos, asignación de CHIEF_ARCHITECT y T41, T45 y T48.
-5. Corrección de S-02 y S-03, y verificación de aislamiento de entornos (T40).
+5. Verificación de aislamiento de entornos (T40) y de la CSP con Google real en staging. S-02 y S-03 ya están corregidos en DEV.
 6. Aprobación humana registrada (resultado técnico y aprobación por separado).
 
 ## Aprobación humana

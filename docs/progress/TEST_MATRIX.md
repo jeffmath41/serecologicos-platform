@@ -37,7 +37,7 @@ Las identidades sintéticas con contraseña existen solo en DEV local y **no** s
 | T23 | Lease vencido | PASS (Supabase local) | recuperación; el worker antiguo recibe `lease_lost` y no sobrescribe |
 | T24 | Payload inválido | PASS (Supabase local) | tipos y parámetros validados; nunca se ejecuta como código |
 | T25 | Módulo deshabilitado | PASS (DB, E2E) | módulos futuros no se pueden habilitar ni por RPC (MODULE_NOT_AVAILABLE); módulo base deshabilitado → 404 también por URL directa |
-| T26 | Restauración de respaldo | PARTIAL | `scripts/dr-drill.sh` PASS en DEV (15 tablas, checksum de auditoría y RLS idénticos; ruta de restauración 9,8 s). STAGING NOT_RUN |
+| T26 | Restauración de respaldo | PARTIAL | `scripts/dr-drill.sh` PASS en DEV (15 tablas, checksum de auditoría y RLS idénticos; ruta de restauración 9,2 s). STAGING NOT_RUN |
 | T27 | Navegación móvil/teclado | PARTIAL | flujo en Pixel 7 y enlace de salto con teclado PASS; auditoría de accesibilidad completa NOT_RUN |
 | T28 | Build de producción | PASS | `pnpm build` local y en CI |
 | T29 | Secretos en repositorio/bundle/logs | PASS (DEV, CI) | gitleaks en CI; `pnpm check:bundle` busca patrones y los valores exactos de las claves locales en el bundle del cliente; logs con redacción (unit). Logs de staging NOT_RUN |
@@ -62,5 +62,7 @@ Las identidades sintéticas con contraseña existen solo en DEV local y **no** s
 | T48 | Accesos corporativos | BLOCKED | GitHub: cuenta personal pública. Drive: en pausa. Supabase, Vercel y Google Cloud: cuentas del titular sin verificación por el agente |
 
 Resumen (48 casos): 38 PASS · 4 PARTIAL (T26, T27, T34, T45) · 3 BLOCKED (T01, T41, T48) · 2 NOT_RUN (T32, T40) · 1 FAIL (T35).
+
+Pruebas adicionales de hallazgos: S-02 límites de solicitudes PASS (`security_0007`: el 11.º intento de aceptar invitación responde RATE_LIMITED, se registra y no afecta a otro usuario); S-03 CSP con nonce PASS (E2E sin violaciones, nonce distinto por solicitud, todos los scripts con nonce).
 
 Comprobación de sensibilidad: se alteraron expectativas y se añadió una política permisiva de prueba; la suite falló en ambos casos (2026-12-06).

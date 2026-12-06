@@ -71,3 +71,27 @@ test("T36: authenticated pages and API responses are not cacheable by shared cac
     expect(cc, `${path} cache-control`).not.toMatch(/\bpublic\b|s-maxage/);
   }
 });
+
+test("S-03: nonce-based CSP is enforced and the app runs without violations", async ({ page }) => {
+  const violations: string[] = [];
+  page.on("console", (m) => { if (/Content Security Policy|Refused to/i.test(m.text())) violations.push(m.text()); });
+  const login = await page.goto("/login");
+  const csp = login?.headers()["content-security-policy"] ?? "";
+  expect(csp).toMatch(/script-src 'self' 'nonce-[A-Za-z0-9+/=]+' 'strict-dynamic'/);
+  expect(csp).toContain("frame-ancestors 'none'");
+  expect(csp).not.toContain("unsafe-inline");
+  const nonce = /'nonce-([^']+)'/.exec(csp)?.[1];
+  const second = (await page.request.get("/login")).headers()["content-security-policy"] ?? "";
+  expect(/'nonce-([^']+)'/.exec(second)?.[1]).not.toBe(nonce);
+  await devLogin(page, "admin.e2e@test.invalid");
+  for (const path of ["/projects", "/audit", "/settings/organization", "/settings/roles", "/profile", "/system"]) {
+    await page.goto(path);
+    await expect(page.locator("h1")).toBeVisible();
+  }
+  expect(await page.locator("script[nonce]").count()).toBeGreaterThan(0);
+  expect(await page.locator("script:not([nonce])").count()).toBe(0);
+  // Client-side navigation still works (scripts loaded under the nonce).
+  await page.getByRole("link", { name: "Proyectos" }).click();
+  await expect(page.getByRole("heading", { name: "Proyectos" })).toBeVisible();
+  expect(violations).toEqual([]);
+});

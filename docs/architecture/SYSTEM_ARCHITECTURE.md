@@ -21,6 +21,7 @@ Navegador ──HTTPS──▶ apps/web (Next.js 16, App Router, Server Componen
 - **Autorización**: catálogo RBAC en la base y verificación en servidor con `check_permission` (ADR-004). La interfaz oculta lo que no se puede hacer, pero la base vuelve a decidir.
 - **Auditoría**: `audit_events` append-only para roles ordinarios; los intentos denegados van a `security_events` (ADR-005).
 - **Cola**: tablas `jobs` y `job_attempts` con lease y fencing (ADR-006). El worker queda deshabilitado por defecto.
+- **Abuso y scripts**: límites de solicitudes por usuario dentro de la base (migración 0007) y CSP con nonce por solicitud en `proxy.ts`.
 - **Módulos**: `feature_flags` por organización. Los módulos futuros no se pueden habilitar en la Fase 01, y los flags no reemplazan permisos.
 
 ## Rutas

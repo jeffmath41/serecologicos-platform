@@ -17,13 +17,13 @@ Estados: TODO / IN_PROGRESS / BLOCKED / VERIFIED / APPROVED. VERIFIED significa 
 | F01-11 | Auditoría transaccional | `AUDIT_ARCHITECTURE.md`, `/audit` | T16, T17, T18, T37, T39, T44, T45 | VERIFIED | Agente | Eventos AUTH.* (S-06) |
 | F01-12 | Cola + worker de prueba | `services/workers`, migración 0005 | T19–T24, T38 | VERIFIED | Agente | Worker de producción no autorizado |
 | F01-13 | Salud, logs, estado | `/api/health/*`, `/system`, logger | T38 | IN_PROGRESS | Agente | Sin `/api/system/status` ni alertas (plan gratuito) |
-| F01-14 | Amenazas y controles | `PHASE_01_SECURITY_AUDIT.md`, cabeceras, flags | T25, T29, T36 | IN_PROGRESS | Agente | S-02 límite de solicitudes, S-03 CSP |
+| F01-14 | Amenazas y controles | `PHASE_01_SECURITY_AUDIT.md`, `proxy.ts` (CSP con nonce), migración 0007 (límites), flags | T25, T29, T36, security_0007 | VERIFIED | Agente | Repetir CSP y límites en staging |
 | F01-15 | CI/CD y PR revisada | `.github/workflows/` (SHA fijados) | T28, T29 | VERIFIED | Agente | Revisión humana del PR |
 | F01-16 | Respaldo y restauración | `DISASTER_RECOVERY.md`, `scripts/dr-drill.sh`, `staging-backup.yml` | T26 | IN_PROGRESS | Jeff Math | Secretos de respaldo y restauración en staging |
 | F01-17 | Matriz de pruebas | `TEST_MATRIX.md` | T01–T48 | VERIFIED | Agente | — |
-| F01-18 | Documentación y transferencia | docs/architecture, operations, audit, progress | — | IN_PROGRESS | Jeff Math | Expediente Drive en pausa; prompt de aplicación sin versionar |
+| F01-18 | Documentación y transferencia | docs/architecture, operations, audit, progress | — | IN_PROGRESS | Jeff Math | Expediente Drive en pausa; prompt versionado en `specs/01_APPLICATION_PROMPT_PHASE_01.md` |
 
-Resumen: 11 VERIFIED · 4 IN_PROGRESS · 3 BLOCKED · 0 APPROVED.
+Resumen: 12 VERIFIED · 3 IN_PROGRESS · 3 BLOCKED · 0 APPROVED.
 
 ## Decisiones pendientes
 Visibilidad del repositorio · hosting comercial para PROD · retención de auditoría · cuentas corporativas · expediente Drive · aprobación de ADR · exportación de auditoría por ORG_ADMIN.
