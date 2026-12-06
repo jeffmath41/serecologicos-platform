@@ -1,6 +1,7 @@
 # Applies versioned migrations to the STAGING Supabase database. Manual only, never automatic,
 # never production. Requires the environment secret STAGING_DB_URL (Postgres connection string
-# of the staging project). The corporate bootstrap is NOT run here (see USER_ADMINISTRATION.md).
+# of the staging project, Session pooler). It can be run on any branch from the Actions tab
+# (choose the branch in "Run workflow"); migrations come from that branch. The corporate bootstrap is NOT run here (see USER_ADMINISTRATION.md).
 name: Staging migrations
 
 on:
@@ -39,7 +40,8 @@ jobs:
           STAGING_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
         run: |
           test -n "$STAGING_DB_URL" || { echo "STAGING_DB_URL missing"; exit 1; }
-          ref=$(echo "$STAGING_SUPABASE_URL" | sed -E 's#https://([a-z0-9]+)\.supabase\.co.*#\1#')
+          ref=$(echo "$STAGING_SUPABASE_URL" | sed -nE 's#^https://([a-z0-9]+)\.supabase\.co.*#\1#p')
+          test -n "$ref" || { echo "NEXT_PUBLIC_SUPABASE_URL missing or not a supabase.co URL"; exit 1; }
           case "$STAGING_DB_URL" in *"$ref"*) echo "target matches staging project ref";; *) echo "DB URL does not match staging project"; exit 1;; esac
       - name: Show pending migrations (dry run)
         env:
