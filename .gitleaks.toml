@@ -1,0 +1,8 @@
+# Extends the default ruleset. The only allow-listed values are synthetic test passwords
+# used against disposable local databases in tests (never real credentials).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic DEV-only test credentials"
+regexes = ['''dev-only-Synthetic-1!''', '''devonly-worker''', '''POSTGRES_PASSWORD=devonly''']
